@@ -27,7 +27,10 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = ["Shop", "Testemonials", "Plans", "FAQs"];
+  const navItems = [
+    { label: "Shop", href: "/#shop" },
+    { label: "FAQs", href: "/faqs" },
+  ];
 
   return (
     <>
@@ -46,16 +49,16 @@ const Header = () => {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-8">
               {navItems.map((item) => (
-                <div key={item} className="relative group">
+                <div key={item.label} className="relative group">
                   <Link
-                    href={`/#${item.toLowerCase()}`}
+                    href={item.href}
                     className={`text-lg font-medium transition-all duration-300 hover:scale-105 ${isScrolled
                       ? 'text-gray-700 hover:text-[#0137a3]'
                       : 'text-slate-700 hover:text-[#0137a3]'
                       }`}
                   >
                     <span className="relative z-10 px-3 py-2 rounded-lg transition-all duration-300 group-hover:bg-blue-50/50">
-                      {item}
+                      {item.label}
                     </span>
                   </Link>
 
@@ -132,9 +135,9 @@ const Header = () => {
             <nav className="flex-1 px-6 py-8">
               <div className="space-y-6">
                 {navItems.map((item, index) => (
-                  <div key={item} className="relative group">
+                  <div key={item.label} className="relative group">
                     <Link
-                      href={`#${item.toLowerCase()}`}
+                      href={item.href}
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="block text-lg font-medium text-gray-700 hover:text-[#0137a3] transition-all duration-300 p-3 rounded-lg hover:bg-blue-50/50 hover:scale-105"
                       style={{
@@ -142,7 +145,7 @@ const Header = () => {
                         animation: isMobileMenuOpen ? 'slideInRight 0.3s ease-out forwards' : 'none'
                       }}
                     >
-                      {item}
+                      {item.label}
                     </Link>
                     <div className="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
                   </div>
