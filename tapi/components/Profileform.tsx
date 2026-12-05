@@ -278,7 +278,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
                                 <ColorField label="Text" value={details.textColor} onChange={(v) => setField('textColor', v)} />
                             </div>
                             <ImageUpload label="Banner image" value={details.bannerImage} onChange={(v) => setField('bannerImage', v)} onError={setError} />
+                            <p>Image should be under 2 MB.</p>
                             <ImageUpload label="Logo" value={details.logo} onChange={(v) => setField('logo', v)} onError={setError} />
+                            <p>Image should be under 2 MB.</p>
                         </Section>
 
                         <Section title="Business details">
