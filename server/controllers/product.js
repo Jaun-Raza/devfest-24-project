@@ -105,7 +105,6 @@ export async function checkOut(req, res) {
             onlinePaymentDetails: checkoutData.paymentMethod !== 'online' ? {} : checkoutData.onlinePaymentDetails,
             couponCode: checkoutData.couponCode,
             email: user.email,
-            status: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
             total: checkoutData.calculateTotal,
             discount: checkoutData.discount
         });
