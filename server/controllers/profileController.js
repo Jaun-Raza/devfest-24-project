@@ -65,7 +65,12 @@ const sanitizeDetails = (details = {}) => {
                 .filter((item) => item.title && item.url)
                 .slice(0, 3)
             : [],
-        paymentMethods
+        paymentMethods,
+        leadForm: {
+            enabled: details.leadForm?.enabled === true,
+            title: text(details.leadForm?.title, 60) || "Get in touch",
+            buttonLabel: text(details.leadForm?.buttonLabel, 30) || "Send"
+        }
     };
 };
 

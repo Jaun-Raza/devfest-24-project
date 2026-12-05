@@ -4,6 +4,7 @@ import { Router } from './routes/router.js'
 import serverMiddleware from './middlewares/server.js';
 
 import { connectDB } from './db/db.js'
+import { startReminderJob } from './controllers/crmReminders.js';
 
 const app = express();
 const PORT = process.env.PORT || 2000;
@@ -37,4 +38,5 @@ app.use(Router);
 
 connectDB().then(() => app.listen(PORT, () => {
   console.log('Server running at port: ' + PORT );
+  startReminderJob();
 }));

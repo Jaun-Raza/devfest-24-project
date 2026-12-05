@@ -58,6 +58,11 @@ const profileSchema = new mongoose.Schema({
         paymentMethods: {
             type: mongoose.Schema.Types.Mixed,
             default: {}
+        },
+        leadForm: {
+            enabled: { type: Boolean, default: false },
+            title: String,
+            buttonLabel: String
         }
     }
 }, { timestamps: true, minimize: false });

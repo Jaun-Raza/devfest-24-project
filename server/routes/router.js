@@ -5,6 +5,7 @@ import { applyCoupon, checkOut, getOrderedCards, getImage, uploadImage } from '.
 import { getAll, getOne, create, update, remove, getPublic, assignCardToProfile, unassignCardFromProfile } from '../controllers/profileController.js';
 import { verifyToken } from '../middlewares/authMiddleware.js';
 import { track, getOverview } from '../controllers/analyticsController.js';
+import { submitLead, getOverview as getCrmOverview, getLeads, getLead, createLead, updateLead, deleteLead, addNote, deleteNote, addFollowUp, updateFollowUp, deleteFollowUp } from '../controllers/crmController.js';
 
 Router.route('/').get(async (req, res) => {
     return res.send("Are you lost, fella?");
@@ -34,3 +35,16 @@ Router.route('/profiles/unassignCard').post(verifyToken, unassignCardFromProfile
 
 Router.route('/analytics/track').post(track);
 Router.route('/analytics/overview').post(verifyToken, getOverview);
+
+Router.route('/crm/submit').post(submitLead);
+Router.route('/crm/overview').post(verifyToken, getCrmOverview);
+Router.route('/crm/leads').post(verifyToken, getLeads);
+Router.route('/crm/lead/get').post(verifyToken, getLead);
+Router.route('/crm/lead/create').post(verifyToken, createLead);
+Router.route('/crm/lead/update').post(verifyToken, updateLead);
+Router.route('/crm/lead/delete').post(verifyToken, deleteLead);
+Router.route('/crm/lead/note').post(verifyToken, addNote);
+Router.route('/crm/lead/note/delete').post(verifyToken, deleteNote);
+Router.route('/crm/lead/followup').post(verifyToken, addFollowUp);
+Router.route('/crm/lead/followup/update').post(verifyToken, updateFollowUp);
+Router.route('/crm/lead/followup/delete').post(verifyToken, deleteFollowUp);
