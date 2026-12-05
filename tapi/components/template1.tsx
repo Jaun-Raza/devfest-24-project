@@ -299,10 +299,10 @@ const ProfileTemplate1 = ({
           <div className="flex items-center justify-between">
             <div className="text-center flex-1">
               <p className="text-xs" style={{ color: textColor, opacity: getTextOpacity('tertiary') }}>
-                Powered By Tapi
+                Powered By taruf
               </p>
               <p className="text-xs" style={{ color: textColor, opacity: getTextOpacity('tertiary') }}>
-                support@tapi.com
+                support@taruf.com
               </p>
             </div>
           </div>

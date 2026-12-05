@@ -92,7 +92,7 @@ export default function RegisterPage() {
 
                     <h2 className="text-4xl font-light text-slate-700 mb-6 leading-tight">
                         <span className="block font-semibold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                            Tapi Community
+                            taruf Community
                         </span>
                         Today
                     </h2>
@@ -288,7 +288,7 @@ export default function RegisterPage() {
                     {/* Mobile branding */}
                     <div className="lg:hidden text-center mt-8">
                         <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                            Tapi
+                            taruf
                         </span>
                         <p className="text-slate-600 mt-2">Join us and start your journey</p>
                     </div>

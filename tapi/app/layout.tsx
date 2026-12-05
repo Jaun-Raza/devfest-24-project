@@ -10,7 +10,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Tapi.cards",
+  title: "taruf.cards",
   description: "Cards are dead, tap in to the future.",
 };
 

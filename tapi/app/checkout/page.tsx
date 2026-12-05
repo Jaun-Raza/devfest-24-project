@@ -14,7 +14,7 @@ interface CardData {
     displayName: string;
     displayNameColor?: string;
     qrCodeColor?: string;
-    poweredByTapi?: boolean;
+    poweredBytaruf?: boolean;
     qrPosition?: string;
     namePosition?: string;
     customLink: string;
@@ -535,7 +535,7 @@ const CheckoutPage: React.FC = () => {
                                     </div>
                                     <div className="bg-purple-50 p-3 rounded-lg">
                                         <p className="text-sm text-purple-700">
-                                            Your custom link: <span className="font-mono">tapi.cards/{cardData.customLink}</span>
+                                            Your custom link: <span className="font-mono">taruf.cards/{cardData.customLink}</span>
                                         </p>
                                     </div>
                                 </>

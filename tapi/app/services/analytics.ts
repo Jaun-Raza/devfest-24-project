@@ -36,7 +36,7 @@ interface AnalyticsResponse {
 }
 
 const getVisitorId = (): string => {
-    const key = "tapi_visitor_id";
+    const key = "taruf_visitor_id";
     try {
         const existing = localStorage.getItem(key);
         if (existing) return existing;

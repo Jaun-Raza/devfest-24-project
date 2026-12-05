@@ -289,13 +289,13 @@ const ProfileTemplate2 = ({
                 className={`text-sm ${getTextWeight('tertiary')}`}
                 style={{ color: textColor, opacity: 0.6 }}
               >
-                Powered By Tapi
+                Powered By taruf
               </p>
               <p
                 className={`text-xs ${getTextWeight('tertiary')}`}
                 style={{ color: textColor, opacity: 0.5 }}
               >
-                support@tapi.com
+                support@taruf.com
               </p>
             </div>
           </div>

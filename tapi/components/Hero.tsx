@@ -48,7 +48,7 @@ const Hero = ({ id }: HeroProps) => {
               IT&apos;S {" "}
             </span>
             <span className="bg-gradient-to-r from-purple-600 via-blue-600 to-[#0137a3] bg-clip-text text-transparent drop-shadow-2xl animate-gradient">
-              TAPI
+              taruf
             </span>
           </h1>
           

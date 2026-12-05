@@ -23,7 +23,7 @@ type CustomCardState = {
     displayName: string;
     displayNameColor: string;
     qrCodeColor: string;
-    poweredByTapi: boolean;
+    poweredBytaruf: boolean;
     qrPosition: string;
     namePosition: string;
     customLink: string;
@@ -48,7 +48,7 @@ const defaultCustomCard: CustomCardState = {
     displayName: '',
     displayNameColor: '#ffffff',
     qrCodeColor: '#ffffff',
-    poweredByTapi: true,
+    poweredBytaruf: true,
     qrPosition: 'center',
     namePosition: 'bottom-center',
     customLink: '',
@@ -360,7 +360,7 @@ const CardDesignerPage = () => {
                                     {basicCard.enableCustomLink && (
                                         <>
                                             <div className="flex items-center space-x-1 mb-2">
-                                                <span className="text-slate-500 text-sm">tapi.cards/</span>
+                                                <span className="text-slate-500 text-sm">taruf.cards/</span>
                                                 <input
                                                     type="text"
                                                     placeholder='username'
@@ -370,8 +370,8 @@ const CardDesignerPage = () => {
                                                 />
                                             </div>
                                             <div className="text-left flex flex-col gap-2">
-                                                <span className="text-xs text-gray-400">eg: https://tapi.cards/hasan</span>
-                                                <span className="text-xs text-gray-400">eg: https://tapi.cards/rafeh</span>
+                                                <span className="text-xs text-gray-400">eg: https://taruf.cards/hasan</span>
+                                                <span className="text-xs text-gray-400">eg: https://taruf.cards/rafeh</span>
                                             </div>
                                             <div className="text-right">
                                                 <span className="text-sm font-bold text-purple-600">+300 PKR</span>
@@ -550,14 +550,14 @@ const CardDesignerPage = () => {
                                 <div className="bg-slate-50 p-4 rounded-xl">
                                     <div className="flex items-center justify-between">
                                         <label className="text-sm font-medium text-slate-700">
-                                            Show &quot;Powered by Tapi&quot;
+                                            Show &quot;Powered by taruf&quot;
                                         </label>
                                         <button
                                             type="button"
-                                            onClick={() => setCustomCard({ ...customCard, poweredByTapi: !customCard.poweredByTapi })}
+                                            onClick={() => setCustomCard({ ...customCard, poweredBytaruf: !customCard.poweredBytaruf })}
                                             className="text-purple-600 cursor-pointer"
                                         >
-                                            {customCard.poweredByTapi ?
+                                            {customCard.poweredBytaruf ?
                                                 <ToggleRight className="w-8 h-8" /> :
                                                 <ToggleLeft className="w-8 h-8" />
                                             }
@@ -585,7 +585,7 @@ const CardDesignerPage = () => {
                                     {customCard.enableCustomLink && (
                                         <>
                                             <div className="flex items-center space-x-1 mb-2">
-                                                <span className="text-slate-500 text-sm">tapi.cards/</span>
+                                                <span className="text-slate-500 text-sm">taruf.cards/</span>
                                                 <input
                                                     type="text"
                                                     placeholder='username'
@@ -595,8 +595,8 @@ const CardDesignerPage = () => {
                                                 />
                                             </div>
                                             <div className="text-left flex flex-col gap-2">
-                                                <span className="text-xs text-gray-400">eg: https://tapi.cards/hasan</span>
-                                                <span className="text-xs text-gray-400">eg: https://tapi.cards/rafeh</span>
+                                                <span className="text-xs text-gray-400">eg: https://taruf.cards/hasan</span>
+                                                <span className="text-xs text-gray-400">eg: https://taruf.cards/rafeh</span>
                                             </div>
                                             <div className="text-right">
                                                 <span className="text-sm font-bold text-purple-600">+300 PKR</span>
@@ -674,9 +674,9 @@ const CardDesignerPage = () => {
                                                     />
                                                 ) : null}
 
-                                                {customCard.poweredByTapi && (
+                                                {customCard.poweredBytaruf && (
                                                     <div className="absolute bottom-3 left-3 text-white/80 text-xs font-medium px-2 py-1">
-                                                        powered by Tapi
+                                                        powered by taruf
                                                     </div>
                                                 )}
                                             </div>
