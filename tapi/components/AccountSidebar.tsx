@@ -1,6 +1,6 @@
 "use client"
 import React from 'react'
-import { LayoutDashboard, CreditCard, User, BarChart3, ShieldCheck, LogOut } from 'lucide-react'
+import { LayoutDashboard, CreditCard, User, BarChart3, Users, ShieldCheck, LogOut } from 'lucide-react'
 import { AccountTab, UserData } from './types'
 
 interface Props {
@@ -15,6 +15,7 @@ const ITEMS: { id: AccountTab; label: string; icon: React.ElementType }[] = [
     { id: 'orders', label: 'Orders', icon: CreditCard },
     { id: 'profiles', label: 'Profiles', icon: User },
     { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+    { id: 'crm', label: 'CRM', icon: Users },
     { id: 'security', label: 'Security', icon: ShieldCheck }
 ];
 

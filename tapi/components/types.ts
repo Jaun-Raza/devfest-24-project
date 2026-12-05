@@ -25,4 +25,4 @@ export interface PaginationData {
     totalItems: number;
 }
 
-export type AccountTab = 'overview' | 'orders' | 'profiles' | 'analytics' | 'security';
+export type AccountTab = 'overview' | 'orders' | 'profiles' | 'analytics' | 'crm' | 'security';

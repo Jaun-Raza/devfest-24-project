@@ -1,6 +1,6 @@
 "use client"
 import React, { useState } from 'react'
-import { User, CreditCard, MoreVertical, Edit, Trash2, Link, Unlink, ExternalLink, Calendar, Hash, Target } from 'lucide-react'
+import { User, CreditCard, MoreVertical, Edit, Trash2, Link, Unlink, ExternalLink, Calendar, Hash, Target, Users } from 'lucide-react'
 import { OrderedCard, PaginationData, Profile } from './types'
 import { panelClass, primaryButton } from './styles'
 import Pagination from './Pagination'
@@ -144,6 +144,14 @@ export default function ProfilesTab({ profiles, loading, pagination, activeCards
                                                 >
                                                     <ExternalLink className="w-4 h-4 mr-2" />
                                                     View
+                                                </button>
+
+                                                <button
+                                                    onClick={() => { window.location.href = `/crm/${profile.profileId}`; }}
+                                                    className={itemClass}
+                                                >
+                                                    <Users className="w-4 h-4 mr-2" />
+                                                    CRM
                                                 </button>
 
                                                 <button

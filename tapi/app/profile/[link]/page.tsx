@@ -79,7 +79,7 @@ export default function ProfilePage() {
 
     return (
         <div className="min-h-screen bg-slate-100 py-6 px-3" onClick={handleClick}>
-            <ProfileRenderer template={profile.template} details={profile.details} isPremium={profile.isPremium} />
+            <ProfileRenderer template={profile.template} details={profile.details} isPremium={profile.isPremium} profileKey={String(link)} />
         </div>
     );
 }

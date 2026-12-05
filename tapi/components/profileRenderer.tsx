@@ -2,10 +2,17 @@ import React, { ComponentProps } from 'react'
 import ProfileTemplate1 from '@/components/template1'
 import ProfileTemplate2 from '@/components/template2'
 import ProfileTemplate3 from '@/components/template3'
+import LeadCaptureForm from '@/components/LeadCaptureForm'
 
 export interface WebsiteLink {
     title: string;
     url: string;
+}
+
+export interface LeadFormSettings {
+    enabled: boolean;
+    title: string;
+    buttonLabel: string;
 }
 
 export interface ProfileDetails {
@@ -23,6 +30,7 @@ export interface ProfileDetails {
     socialLinks: Record<string, string>;
     websiteLinks: WebsiteLink[];
     paymentMethods: Record<string, Record<string, string>>;
+    leadForm: LeadFormSettings;
 }
 
 export const emptyDetails: ProfileDetails = {
@@ -39,7 +47,8 @@ export const emptyDetails: ProfileDetails = {
     productImages: [],
     socialLinks: { instagram: '', facebook: '', twitter: '', snapchat: '', tiktok: '' },
     websiteLinks: [],
-    paymentMethods: {}
+    paymentMethods: {},
+    leadForm: { enabled: false, title: 'Get in touch', buttonLabel: 'Send' }
 }
 
 export const normalizeDetails = (raw?: Partial<ProfileDetails> | null): ProfileDetails => ({
@@ -48,7 +57,8 @@ export const normalizeDetails = (raw?: Partial<ProfileDetails> | null): ProfileD
     productImages: raw?.productImages || [],
     socialLinks: { ...emptyDetails.socialLinks, ...(raw?.socialLinks || {}) },
     websiteLinks: raw?.websiteLinks || [],
-    paymentMethods: raw?.paymentMethods || {}
+    paymentMethods: raw?.paymentMethods || {},
+    leadForm: { ...emptyDetails.leadForm, ...(raw?.leadForm || {}) }
 })
 
 type TemplateProps = ComponentProps<typeof ProfileTemplate1>
@@ -63,9 +73,10 @@ interface ProfileRendererProps {
     template: number;
     details: ProfileDetails;
     isPremium?: boolean;
+    profileKey?: string;
 }
 
-const ProfileRenderer: React.FC<ProfileRendererProps> = ({ template, details, isPremium = false }) => {
+const ProfileRenderer: React.FC<ProfileRendererProps> = ({ template, details, isPremium = false, profileKey }) => {
     const Template = templates[template] || ProfileTemplate1;
 
     return (
@@ -87,6 +98,15 @@ const ProfileRenderer: React.FC<ProfileRendererProps> = ({ template, details, is
             paymentMethods={details.paymentMethods}
             isPremium={isPremium}
             showBranding={true}
+            leadSlot={details.leadForm.enabled ? (
+                <LeadCaptureForm
+                    title={details.leadForm.title || 'Get in touch'}
+                    buttonLabel={details.leadForm.buttonLabel || 'Send'}
+                    textColor={details.textColor}
+                    backgroundColor={details.backgroundColor}
+                    profileKey={profileKey}
+                />
+            ) : undefined}
         />
     )
 }

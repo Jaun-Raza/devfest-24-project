@@ -1,6 +1,6 @@
 "use client"
 import React from 'react'
-import { CreditCard, User, BadgeCheck, Calendar, Mail, MapPin, Hash, Plus, BarChart3, KeyRound, ShoppingBag } from 'lucide-react'
+import { CreditCard, User, BadgeCheck, Calendar, Mail, MapPin, Hash, Plus, BarChart3, Users, KeyRound, ShoppingBag } from 'lucide-react'
 import { AccountTab, UserData } from './types'
 import { panelClass } from './styles'
 
@@ -28,6 +28,7 @@ export default function OverviewTab({ user, ordersCount, profilesCount, onNaviga
         { label: 'Order a card', icon: ShoppingBag, onClick: () => { window.location.href = '/design/basic'; } },
         { label: 'Create a profile', icon: Plus, onClick: () => { window.location.href = '/profile/create'; } },
         { label: 'View analytics', icon: BarChart3, onClick: () => onNavigate('analytics') },
+        { label: 'Open CRM', icon: Users, onClick: () => onNavigate('crm') },
         { label: 'Change password', icon: KeyRound, onClick: () => onNavigate('security') }
     ];
 

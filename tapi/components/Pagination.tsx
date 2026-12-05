@@ -6,14 +6,15 @@ import { PaginationData } from './types'
 interface Props {
     pagination: PaginationData;
     onPageChange: (page: number) => void;
+    pageSize?: number;
 }
 
-export default function Pagination({ pagination, onPageChange }: Props) {
+export default function Pagination({ pagination, onPageChange, pageSize = 5 }: Props) {
     return (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mt-6">
             <p className="text-sm text-slate-600">
-                Showing {Math.min((pagination.currentPage - 1) * 5 + 1, pagination.totalItems)} to{' '}
-                {Math.min(pagination.currentPage * 5, pagination.totalItems)} of {pagination.totalItems} items
+                Showing {Math.min((pagination.currentPage - 1) * pageSize + 1, pagination.totalItems)} to{' '}
+                {Math.min(pagination.currentPage * pageSize, pagination.totalItems)} of {pagination.totalItems} items
             </p>
             <div className="flex items-center space-x-2">
                 <button

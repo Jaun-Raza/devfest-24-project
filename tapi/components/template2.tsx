@@ -30,6 +30,7 @@ type ProfileTemplate2Props = {
   paymentMethods?: Record<string, Record<string, string | number>>;
   isPremium?: boolean;
   showBranding?: boolean;
+  leadSlot?: React.ReactNode;
 };
 
 const isLightColor = (color: string): boolean => {
@@ -60,7 +61,8 @@ const ProfileTemplate2 = ({
   socialLinks = { instagram: '', facebook: '', twitter: '', snapchat: '', tiktok: '' },
   websiteLinks = [],
   paymentMethods = {},
-  showBranding = true
+  showBranding = true,
+  leadSlot
 }: ProfileTemplate2Props) => {
   const displayProducts = productImages.slice(0, PROFILE_LIMITS.products);
   const activeSocials = Object.entries(socialLinks).filter(([, value]) => value).slice(0, PROFILE_LIMITS.socials);
@@ -277,6 +279,8 @@ const ProfileTemplate2 = ({
             </div>
           </div>
         )}
+
+        {leadSlot}
 
         <div className="pt-6 border-t" style={{ borderColor }}>
           <div className="flex items-center justify-between">

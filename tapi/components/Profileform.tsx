@@ -174,6 +174,10 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
         }));
     };
 
+    const setLeadForm = <K extends keyof ProfileDetails['leadForm']>(key: K, value: ProfileDetails['leadForm'][K]): void => {
+        setDetails((prev) => ({ ...prev, leadForm: { ...prev.leadForm, [key]: value } }));
+    };
+
     const setWebsite = (index: number, key: 'title' | 'url', value: string): void => {
         setDetails((prev) => ({
             ...prev,
@@ -370,6 +374,28 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
                                     ))}
                                 </div>
                             ))}
+                        </Section>
+
+                        <Section title="Lead form" hint="Visitors can leave their details. Leads are saved to this profile's CRM.">
+                            <label className="flex items-center gap-3 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={details.leadForm.enabled}
+                                    onChange={(e) => setLeadForm('enabled', e.target.checked)}
+                                    className="h-4 w-4 accent-purple-600 cursor-pointer"
+                                />
+                                <span className="text-sm font-medium text-slate-700">Show lead form on this profile</span>
+                            </label>
+                            {details.leadForm.enabled && (
+                                <div className="grid sm:grid-cols-2 gap-4">
+                                    <Field label="Form title">
+                                        <input className={inputClass} value={details.leadForm.title} maxLength={60} onChange={(e) => setLeadForm('title', e.target.value)} />
+                                    </Field>
+                                    <Field label="Button text">
+                                        <input className={inputClass} value={details.leadForm.buttonLabel} maxLength={30} onChange={(e) => setLeadForm('buttonLabel', e.target.value)} />
+                                    </Field>
+                                </div>
+                            )}
                         </Section>
 
                         <button

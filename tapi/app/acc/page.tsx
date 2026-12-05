@@ -4,6 +4,7 @@ import Cookies from 'js-cookie'
 import { getUserData, getOrderedCards, getProfiles, deleteProfile, assignCardToProfile, unassignCardFromProfile } from '@/app/services/product'
 import PageNav from '@/components/PageNav'
 import AnalyticsDashboard from '@/components/analytics/AnalyticsDashboard'
+import CrmOverview from '@/components/crm/CrmOverview'
 import AccountSidebar from '@/components/AccountSidebar'
 import OverviewTab from '@/components/OverviewTab'
 import OrdersTab from '@/components/OrdersTab'
@@ -213,6 +214,8 @@ const AccountPage: React.FC = () => {
                         )}
 
                         {tab === 'analytics' && <AnalyticsDashboard />}
+
+                        {tab === 'crm' && <CrmOverview />}
 
                         {tab === 'security' && <SecurityTab email={userData?.email ?? ''} onLogout={handleLogout} />}
                     </main>
