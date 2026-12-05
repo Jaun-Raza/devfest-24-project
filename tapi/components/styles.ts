@@ -1,0 +1,4 @@
+export const panelClass = 'bg-white/80 backdrop-blur-xl shadow-2xl rounded-3xl p-6 sm:p-8 border border-white/20';
+export const primaryButton = 'bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-3 rounded-xl font-semibold cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed';
+export const secondaryButton = 'border border-slate-200 bg-white text-slate-700 px-6 py-3 rounded-xl font-semibold cursor-pointer hover:bg-slate-50 disabled:opacity-60 disabled:cursor-not-allowed';
+export const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500';
