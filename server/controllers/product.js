@@ -104,6 +104,7 @@ export async function checkOut(req, res) {
             paymentMethod: checkoutData.paymentMethod == '' ? 'coupon' : checkoutData.paymentMethod,
             onlinePaymentDetails: checkoutData.paymentMethod !== 'online' ? {} : checkoutData.onlinePaymentDetails,
             couponCode: checkoutData.couponCode,
+            status: 'delivered',
             email: user.email,
             total: checkoutData.calculateTotal,
             discount: checkoutData.discount
