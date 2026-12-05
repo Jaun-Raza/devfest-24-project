@@ -9,7 +9,7 @@ import { startReminderJob } from './controllers/crmReminders.js';
 const app = express();
 const PORT = process.env.PORT || 2000;
 
-const allowedOrigins = [process.env.MAIN_WEB_URL, process.env.ADMIN_WEB_URL].filter(Boolean);
+const allowedOrigins = [process.env.MAIN_WEB_URL].filter(Boolean);
 
 app.use((req, res, next) => {
     const origin = req.headers.origin;
